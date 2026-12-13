@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       # 3. Authenticate with AWS via OIDC
       - name: Configure AWS credentials
@@ -34,8 +34,8 @@ jobs:
       - name: Install dependencies
         run: |
           npm install
-          cd backend && npm install
-          cd ../frontend && npm install --legacy-peer-deps
+          npm --prefix backend install
+          npm --prefix frontend install
 
       # 5. Build and Deploy with CDK
       # This handles Docker build, ECR push, and ECS update automatically

@@ -3,8 +3,9 @@
     "target": "ES2020",
     "module": "commonjs",
     "lib": ["es2020"],
-    "types": ["node", "jest"],
-    "jsx": "react-jsx",
+    "types": ["node", "vitest/globals"],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
     "noEmit": true
   },
   "exclude": [
